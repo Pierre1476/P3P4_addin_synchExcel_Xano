@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Xano Synchronization</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Link to your JS file -->
+  <script src="./taskpane.js"></script>
+</head>
+<body>
+  <h2>Google Sheet → Xano Synchronization</h2>
+  
+  <button id="syncButton">🟢 Delete & Sync</button>
+  
+  <div id="result" style="margin-top:10px; font-family: sans-serif;"></div>
+
+  <script>
+    // Connect the button to the script
+    document.getElementById("syncButton").addEventListener("click", async () => {
+        const resultDiv = document.getElementById("result");
+        resultDiv.textContent = "⏳ Processing...";
+
+        try {
+            // runFullSync should be defined in taskpane.js
+            const result = await runFullSync();
+
+            // Display the result
+            if (result.success) {
+                resultDiv.textContent = "✅ " + result.details;
+            } else {
+                resultDiv.textContent = "❌ " + result.details;
+            }
+        } catch (err) {
+            resultDiv.textContent = "❌ Exception: " + err.toString();
+        }
+    });
+  </script>
+</body>
+</html>
